@@ -1,12 +1,12 @@
 export interface UserDto {
-  userName: string;
-  email: string;
+  UserName: string;
+  Email: string;
   isActive?: boolean;
   roles?: string[];
 }
 export interface UserCreateDto extends clienteDto {
   password: string;
-  userName: string;
+  UserName: string;
 }
 
 export interface userQueryFilter {
@@ -21,7 +21,8 @@ export interface userUpdateDto {
 export interface clienteDto {
   name: string;
   birthdate: Date;
-  email: string;
-  tel: string;
+  Email: string;
+  PhoneNumber: string;
   address: string;
+  dpi: string;
 }

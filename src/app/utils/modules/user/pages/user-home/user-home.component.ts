@@ -29,7 +29,6 @@ import Swal from 'sweetalert2';
     MatButtonModule,
     MatInputModule,
     MatPaginatorModule,
-    DatePipe,
     RouterModule,
     MatSelectModule,
   ],

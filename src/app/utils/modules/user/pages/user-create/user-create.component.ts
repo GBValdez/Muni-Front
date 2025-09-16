@@ -45,9 +45,9 @@ export class UserCreateComponent implements OnInit {
     this.form = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(50)]],
       birthdate: ['', [Validators.required, this.fechaNacimientoValidator()]],
-      tel: ['', [Validators.required]],
+      PhoneNumber: ['', [Validators.required]],
       address: ['', [Validators.required, Validators.maxLength(100)]],
-      email: ['', [Validators.required, Validators.email]],
+      Email: ['', [Validators.required, Validators.email]],
       password: [
         '',
         [
@@ -57,10 +57,11 @@ export class UserCreateComponent implements OnInit {
           ),
         ],
       ],
-      userName: [
+      UserName: [
         '',
         [Validators.required, Validators.pattern('^[a-zA-Z0-9]+$')],
       ],
+      dpi: ['', [Validators.required]],
     });
   }
   symbols: string = '@$!%*?&#';

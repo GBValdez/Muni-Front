@@ -1,5 +1,5 @@
 @if(userEdit) {
-<h2 class="title">{{ userEdit.userName }}</h2>
+<h2 class="title">{{ userEdit.UserName }}</h2>
 <form
   (ngSubmit)="save()"
   [formGroup]="form"
@@ -15,7 +15,7 @@
       <section>
         <div class="break-words">
           <h4 class="titleItem">Email:</h4>
-          {{ userEdit.email }}
+          {{ userEdit.Email }}
         </div>
         <mat-form-field class="w-full mt-[5px]">
           <mat-label>Estado</mat-label>

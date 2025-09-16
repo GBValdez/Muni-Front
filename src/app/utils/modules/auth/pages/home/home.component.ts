@@ -20,6 +20,7 @@ import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { authUserInterface } from '@auth/interface/auth.inteface';
 import { UserCreateComponent } from '@utils/modules/user/pages/user-create/user-create.component';
+import { BtnUploadFileModule } from '@utils/btn-upload-file/btn-upload-file.module';
 
 @Component({
   selector: 'app-home',
@@ -34,6 +35,7 @@ import { UserCreateComponent } from '@utils/modules/user/pages/user-create/user-
     ForgotPasswordComponent,
     MatIconModule,
     UserCreateComponent,
+    BtnUploadFileModule,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -48,7 +50,7 @@ export class HomeComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      Email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
     });
   }
@@ -61,7 +63,7 @@ export class HomeComponent implements OnInit {
         const newUser: authUserInterface = {
           token: res.token,
           expiration: res.expiration,
-          email: decoded.email,
+          Email: decoded.Email,
           roles:
             decoded[
               'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'

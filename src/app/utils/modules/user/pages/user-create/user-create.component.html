@@ -35,7 +35,7 @@
       <input
         matInput
         type="text"
-        formControlName="tel"
+        formControlName="PhoneNumber"
         [maxlength]="10"
         appOnlyNumberInput
       />
@@ -43,11 +43,23 @@
     </mat-form-field>
 
     <mat-form-field class="w-full mb-[5px] mt-4">
-      <mat-label>UserName</mat-label>
-      <input matInput type="text" formControlName="userName" />
-      @if ( form.get('userName')!.hasError('required') ){
+      <mat-label>DPI</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="dpi"
+        [maxlength]="8"
+        appOnlyNumberInput
+      />
       <mat-error>El campo es <strong>requerido</strong></mat-error>
-      } @if ( form.get('userName')!.hasError('pattern') ){
+    </mat-form-field>
+
+    <mat-form-field class="w-full mb-[5px] mt-4">
+      <mat-label>UserName</mat-label>
+      <input matInput type="text" formControlName="UserName" />
+      @if ( form.get('UserName')!.hasError('required') ){
+      <mat-error>El campo es <strong>requerido</strong></mat-error>
+      } @if ( form.get('UserName')!.hasError('pattern') ){
       <mat-error
         >El nombre de usuario solo puede contener letras o dígitos</mat-error
       >
@@ -55,7 +67,7 @@
     </mat-form-field>
     <mat-form-field class="w-full mb-[5px]">
       <mat-label>Correo</mat-label>
-      <input matInput type="text" formControlName="email" />
+      <input matInput type="text" formControlName="Email" />
       <mat-error>El campo es <strong>requerido</strong></mat-error>
     </mat-form-field>
     <mat-form-field class="w-full mb-[5px]">

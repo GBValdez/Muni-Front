@@ -37,23 +37,8 @@ export class GeneralMenuComponent implements OnInit {
         show: true,
       },
       {
-        text: 'Ordenes',
+        text: 'Reportes',
         icon: 'shopping_cart',
-        child: [
-          {
-            text: 'Realizar Orden',
-            icon: 'add_shopping_cart',
-            click: '/session/orders-add',
-            show: true,
-          },
-          {
-            text: 'Historial de Ordenes',
-            icon: 'history',
-            click: '/session/orders-home',
-            show: true,
-          },
-        ],
-        show: res?.roles.includes('userNormal'),
       },
       {
         text: 'Administrador',
@@ -64,24 +49,6 @@ export class GeneralMenuComponent implements OnInit {
             text: 'Usuarios',
             icon: 'people',
             click: '/session/user-home',
-            show: true,
-          },
-          {
-            text: 'Proveedores',
-            icon: 'local_shipping',
-            click: '/session/provider-home',
-            show: true,
-          },
-          {
-            text: 'Productos',
-            icon: 'shopping_cart',
-            click: '/session/product-home',
-            show: true,
-          },
-          {
-            text: 'Repartidores',
-            icon: 'people',
-            click: '/session/driver-home',
             show: true,
           },
           {

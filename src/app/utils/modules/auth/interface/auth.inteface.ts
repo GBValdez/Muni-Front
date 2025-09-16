@@ -1,5 +1,5 @@
 export interface authUserInterface {
-  email: string;
+  Email: string;
   token: string;
   expiration: Date;
   roles: string[];

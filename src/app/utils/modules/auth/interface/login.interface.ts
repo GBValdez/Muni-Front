@@ -1,5 +1,5 @@
 export interface loginInterface {
-  email: string;
+  Email: string;
   password: string;
 }
 export interface responseLoginInterface {

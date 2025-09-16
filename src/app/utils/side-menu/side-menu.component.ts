@@ -81,7 +81,7 @@ export class SideMenuComponent implements OnInit {
 
   ngOnInit(): void {
     this.authSvc.authObs.subscribe((res) => {
-      if (res) this.gmail = res.email;
+      if (res) this.gmail = res.Email;
       else this.gmail = undefined;
     });
     // Suscribimos los valores de los sujetos

@@ -34,20 +34,6 @@
         ></textarea>
         <mat-error> El campo es requerido </mat-error>
       </mat-form-field>
-      @if (dependency) {
-      <mat-form-field class="w-full mb-3">
-        <mat-label>{{ dependency.name }}</mat-label>
-        <mat-select formControlName="catalogueParentId">
-          @for (item of catalogueDependency; track $index) {
-          <mat-option [value]="item.id">
-            {{ item.name }}
-          </mat-option>
-          }
-        </mat-select>
-        <mat-error> El campo es requerido </mat-error>
-      </mat-form-field>
-      }
-
       <div class="flex justify-end w-full flex-wrap">
         <button
           mat-raised-button

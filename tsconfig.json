@@ -10,7 +10,8 @@
       "@auth/*": ["src/app/utils/modules/auth/*"],
       "@user/*": ["src/app/utils/modules/user/*"],
       "@catalogues/*": ["src/app/utils/modules/catalogues/*"],
-      "@env/*": ["src/environments/*"]
+      "@env/*": ["src/environments/*"],
+      "@reports/*": ["src/app/reports/*"]
     },
     "strict": true,
     "noImplicitOverride": true,

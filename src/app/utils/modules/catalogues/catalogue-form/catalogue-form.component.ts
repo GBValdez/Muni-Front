@@ -20,7 +20,6 @@ import { catalogueInterface, catalogueModal } from '@utils/commons.interface';
 import Swal from 'sweetalert2';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatSelectModule } from '@angular/material/select';
-import { depCatalogueInterface } from '../catalogue.Interface';
 
 @Component({
   selector: 'app-catalogue-form',
@@ -42,7 +41,6 @@ export class CatalogueFormComponent implements OnInit {
   dataCatalogue!: catalogueModal;
   form!: FormGroup;
   catalogueDependency: catalogueInterface[] = [];
-  dependency?: depCatalogueInterface;
   constructor(
     @Inject(MAT_DIALOG_DATA) private data: catalogueModal,
     private fb: FormBuilder,
@@ -62,31 +60,12 @@ export class CatalogueFormComponent implements OnInit {
         '',
         Validators.compose([Validators.required, Validators.maxLength(255)]),
       ],
-      catalogueParentId: [
-        null,
-        this.data.dependency ? Validators.required : null,
-      ],
     });
     if (this.dataCatalogue.catalogue) {
       this.form.patchValue({
         name: this.dataCatalogue.catalogue.name,
         description: this.dataCatalogue.catalogue.description,
       });
-    }
-
-    if (this.data.dependency) {
-      this.dependency = this.data.dependency;
-
-      this.catalogueSvc
-        .get(this.data.dependency.id, 1, 10, { all: true })
-        .subscribe((res) => {
-          this.catalogueDependency = res.items;
-          console.log(this.dataCatalogue.catalogue);
-          this.form.patchValue({
-            catalogueParentId:
-              this.dataCatalogue.catalogue?.catalogueParent?.id,
-          });
-        });
     }
   }
   cleanForm() {

@@ -9,16 +9,10 @@ import { CatalogueFormComponent } from './catalogue-form/catalogue-form.componen
 export interface CatalogueRoutesInterface {
   title: string;
   name: string;
-  dependency?: depCatalogueInterface;
   subMenu?: menuBasicInterface[];
   afterComplete?: (
     data: catalogueInterface,
     matDialog: MatDialog,
     matDialogRef: MatDialogRef<CatalogueFormComponent>
   ) => void;
-}
-
-export interface depCatalogueInterface {
-  name: string;
-  id: string;
 }

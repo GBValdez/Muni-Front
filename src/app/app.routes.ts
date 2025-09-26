@@ -6,13 +6,11 @@ import {
   menuBasicInterface,
 } from '@utils/commons.interface';
 import { CatalogueFormComponent } from '@utils/modules/catalogues/catalogue-form/catalogue-form.component';
-import { depCatalogueInterface } from '@utils/modules/catalogues/catalogue.Interface';
 import { catalogueData } from '@utils/modules/catalogues/catalogueData';
 
 const createRouteCatalogue = (
   title: string,
   name: string,
-  dependency?: depCatalogueInterface,
   subMenu?: menuBasicInterface[],
   afterComplete?: (
     data: catalogueInterface,
@@ -32,7 +30,6 @@ const createRouteCatalogue = (
       roles: ['ADMINISTRATOR'],
       titleShow: title,
       typeCatalogue: name,
-      dependency: dependency,
       subMenu: subMenu,
       afterComplete: afterComplete,
     },
@@ -43,7 +40,6 @@ const CATALOGUE_ROUTE = catalogueData.map((catalogue) =>
   createRouteCatalogue(
     catalogue.title,
     catalogue.name,
-    catalogue.dependency,
     catalogue.subMenu,
     catalogue.afterComplete
   )

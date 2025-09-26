@@ -25,7 +25,6 @@ import {
   menuBasicInterface,
 } from '@utils/commons.interface';
 import { MatSelectModule } from '@angular/material/select';
-import { depCatalogueInterface } from '../catalogue.Interface';
 
 @Component({
   selector: 'app-catalogues-home',
@@ -53,7 +52,6 @@ export class CataloguesHomeComponent implements OnInit {
     private router: Router
   ) {}
   title: string = '';
-  dependency?: depCatalogueInterface;
   typeCatalogue: string = '';
   form!: FormGroup;
   catalogues: catalogueInterface[] = [];
@@ -73,7 +71,6 @@ export class CataloguesHomeComponent implements OnInit {
     });
     this.title = this.actRouter.snapshot.data['titleShow'];
     this.typeCatalogue = this.actRouter.snapshot.data['typeCatalogue'];
-    this.dependency = this.actRouter.snapshot.data['dependency'];
     this.subMenu = this.actRouter.snapshot.data['subMenu'];
     this.afterComplete = this.actRouter.snapshot.data['afterComplete'];
     this.getCatalogues(this.pageNumber, this.pageSize);
@@ -140,7 +137,6 @@ export class CataloguesHomeComponent implements OnInit {
       typeCatalogue: this.typeCatalogue,
       title: this.title,
       catalogue,
-      dependency: this.dependency,
       afterComplete: this.afterComplete,
     };
     this.dialog

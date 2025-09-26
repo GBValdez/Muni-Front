@@ -1,1 +1,42 @@
-<p>reports-form works!</p>
+<app-form-cms [data]="dataInfo">
+  <form [formGroup]="dataInfo.form">
+    <mat-form-field class="w-full mb-3">
+      <mat-label>Titulo</mat-label>
+      <input matInput formControlName="title" [maxlength]="50" />
+      <mat-error>El campo es requerido</mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-full mb-3">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        [maxlength]="250"
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="3"
+        cdkAutosizeMaxRows="5"
+      ></textarea>
+      <mat-error>El campo es requerido</mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-full mb-3">
+      <mat-label>Ubicación</mat-label>
+      <textarea
+        matInput
+        formControlName="location"
+        [maxlength]="250"
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="3"
+        cdkAutosizeMaxRows="5"
+      ></textarea>
+      <mat-error>El campo es requerido</mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-full mb-3">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="typeId">
+        @for (item of types; track $index) {
+        <mat-option [value]="item.id">{{ item.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>El campo es requerido</mat-error>
+    </mat-form-field>
+  </form>
+</app-form-cms>

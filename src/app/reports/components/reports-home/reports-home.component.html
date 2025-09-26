@@ -7,9 +7,11 @@
   <p class="subtitleItem">Ubicación:</p>
   {{ element.location }}
   <p class="subtitleItem">Creado por:</p>
-  {{ element.email }}
+  {{ element.userCreate.name }}
   <p class="subtitleItem">Estado:</p>
-  {{ element.email }}
+  {{ element.status.name }}
   <p class="subtitleItem">Tipo:</p>
-  {{ element.email }}
+  {{ element.type.name }}
+  <p class="subtitleItem">Votos:</p>
+  {{ element.votes }}
 </ng-template>

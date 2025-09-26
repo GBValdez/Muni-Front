@@ -13,7 +13,6 @@ export interface catalogueInterface extends dtoCommons<number | string> {
 export interface catalogueQuery {
   id?: number;
   name?: string;
-  all?: boolean;
 }
 
 export interface catalogueModal {
@@ -55,6 +54,8 @@ export interface homeSvc {
   formComponent: any;
   submenu?: menuBasicInterface[];
   query?: any;
+  showEdit?: boolean;
+  showDelete?: boolean;
 }
 
 export interface formModalDto {
@@ -79,4 +80,4 @@ export interface menuBasicInterface {
   icon: string;
   click: clickTypeBasic;
 }
-export type clickTypeBasic = string | ((id: number) => void);
+export type clickTypeBasic = string | ((object: any) => void);

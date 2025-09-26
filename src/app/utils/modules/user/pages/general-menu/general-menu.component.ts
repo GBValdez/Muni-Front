@@ -39,6 +39,8 @@ export class GeneralMenuComponent implements OnInit {
       {
         text: 'Reportes',
         icon: 'shopping_cart',
+        click: '/session/reports-home',
+        show: true,
       },
       {
         text: 'Administrador',

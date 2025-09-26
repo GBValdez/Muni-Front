@@ -3,6 +3,7 @@ export interface UserDto {
   Email: string;
   isActive?: boolean;
   roles?: string[];
+  name: string;
 }
 export interface UserCreateDto extends clienteDto {
   password: string;

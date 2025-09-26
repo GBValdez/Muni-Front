@@ -115,6 +115,14 @@ export const routes: Routes = [
       },
 
       ...CATALOGUE_ROUTE,
+      {
+        path: 'reports-home',
+        loadComponent: () =>
+          import(
+            '@reports/components/reports-home/reports-home.component'
+          ).then((m) => m.ReportsHomeComponent),
+        data: { isProtect: 20, roles: ['userNormal', 'ADMINISTRATOR'] },
+      },
     ],
   },
   {

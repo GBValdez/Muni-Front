@@ -118,12 +118,12 @@ export class HomeCmsComponent {
       });
   }
 
-  clickBtn(click: clickTypeBasic, id: number) {
+  async clickBtn(click: clickTypeBasic, item: any) {
     if (click)
       if (typeof click == 'string') {
-        this.route.navigate([click, id]);
+        this.route.navigate([click, item.id]);
       } else {
-        click(id);
+        await click(item);
       }
   }
 }

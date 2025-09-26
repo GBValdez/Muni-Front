@@ -56,6 +56,7 @@ export interface homeSvc {
   query?: any;
   showEdit?: boolean;
   showDelete?: boolean;
+  showCreate?: boolean;
 }
 
 export interface formModalDto {
@@ -79,5 +80,6 @@ export interface menuBasicInterface {
   text: string;
   icon: string;
   click: clickTypeBasic;
+  show?: (object: any) => boolean;
 }
 export type clickTypeBasic = string | ((object: any) => void);

@@ -1,0 +1,16 @@
+<app-home-cms [homeSvc]="homeSvc" [templateRef]="cellTemplate"></app-home-cms>
+<ng-template #cellTemplate let-element>
+  <p class="subtitleItem">Titulo:</p>
+  {{ element.title }}
+  <p class="subtitleItem">Description:</p>
+  {{ element.description }}
+  <p class="subtitleItem">Ubicación:</p>
+  {{ element.location }}
+  <p class="subtitleItem">Creado por:</p>
+  {{ element.userCreate.name }}
+  <p class="subtitleItem">Estado:</p>
+  {{ element.status.name }}
+  <p class="subtitleItem">Tipo:</p>
+  {{ element.type.name }}
+  <br />
+</ng-template>

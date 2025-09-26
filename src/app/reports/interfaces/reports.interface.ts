@@ -18,3 +18,7 @@ export interface reportDto extends dtoCommons<number>, reportsDtoBase {
   votes: number;
   voteMe: boolean;
 }
+
+export interface declineReportDto {
+  reasonForRejection: string;
+}

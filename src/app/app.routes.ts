@@ -121,7 +121,18 @@ export const routes: Routes = [
           import(
             '@reports/components/reports-home/reports-home.component'
           ).then((m) => m.ReportsHomeComponent),
-        data: { isProtect: 20, roles: ['userNormal', 'ADMINISTRATOR'] },
+        data: {
+          isProtect: 20,
+          roles: ['userNormal', 'ADMINISTRATOR', 'ADMINMUNI'],
+        },
+      },
+      {
+        path: 'reports-valid',
+        loadComponent: () =>
+          import(
+            '@reports/components/reports-valid/reports-valid.component'
+          ).then((m) => m.ReportsValidComponent),
+        data: { isProtect: 20, roles: ['ADMINISTRATOR', 'ADMINMUNI'] },
       },
     ],
   },

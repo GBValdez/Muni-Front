@@ -5,17 +5,20 @@ import { HomeCmsComponent } from '@utils/components/home-cms/home-cms.component'
 import { ReportsFormComponent } from '../reports-form/reports-form.component';
 import Swal from 'sweetalert2';
 import { reportDto } from '@reports/interfaces/reports.interface';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '@utils/modules/auth/services/auth.service';
 
 @Component({
   selector: 'app-reports-home',
   standalone: true,
-  imports: [HomeCmsComponent],
+  imports: [HomeCmsComponent, MatButtonModule, MatIconModule],
   templateUrl: './reports-home.component.html',
   styleUrl: './reports-home.component.scss',
 })
 export class ReportsHomeComponent implements OnInit {
   @ViewChild(HomeCmsComponent) homeCms!: HomeCmsComponent;
-  constructor(private svc: ReportsService) {}
+  constructor(private svc: ReportsService, private authSvc: AuthService) {}
   homeSvc!: homeSvc;
   ngOnInit(): void {
     this.homeSvc = {
@@ -23,14 +26,14 @@ export class ReportsHomeComponent implements OnInit {
       get: this.svc.get.bind(this.svc),
       delete: this.svc.delete.bind(this.svc),
       formComponent: ReportsFormComponent,
+      showDelete: false,
+      showEdit: false,
       submenu: [
         {
-          text: 'Votar',
-          click: async (vote: reportDto) => {
+          text: 'Eliminar',
+          click: async (item: reportDto) => {
             const res = await Swal.fire({
-              title: vote.voteMe
-                ? '¿Te gustaría anular el voto para este reporte?'
-                : '¿Te gustaría votar por este reporte?',
+              title: '¿Te gustaría archivar este reporte?',
               icon: 'question',
               showConfirmButton: true,
               showCancelButton: true,
@@ -38,11 +41,8 @@ export class ReportsHomeComponent implements OnInit {
               cancelButtonText: 'No',
             });
             if (res.isConfirmed) {
-              this.svc.vote(vote.id!).subscribe((res) => {
-                Swal.fire({
-                  icon: 'success',
-                  text: 'Has votado con exito',
-                });
+              this.svc.deleteArchive(item.id!).subscribe(async (res) => {
+                await Swal.fire('Se archivo el archivo');
                 this.homeCms.getData(
                   this.homeCms.pageNumber,
                   this.homeCms.pageSize
@@ -50,11 +50,34 @@ export class ReportsHomeComponent implements OnInit {
               });
             }
           },
-          icon: 'shopping_cart',
+          icon: 'archive',
+          show: (item: reportDto) => {
+            return item.userCreate.userName == this.authSvc.getAuth()?.userName;
+          },
         },
       ],
-      showDelete: false,
-      showEdit: false,
     };
+  }
+
+  async vote(vote: reportDto) {
+    const res = await Swal.fire({
+      title: vote.voteMe
+        ? '¿Te gustaría anular el voto para este reporte?'
+        : '¿Te gustaría votar por este reporte?',
+      icon: 'question',
+      showConfirmButton: true,
+      showCancelButton: true,
+      confirmButtonText: 'Si',
+      cancelButtonText: 'No',
+    });
+    if (res.isConfirmed) {
+      this.svc.vote(vote.id!).subscribe(async (res) => {
+        await Swal.fire({
+          icon: 'success',
+          text: 'Has votado con exito',
+        });
+        this.homeCms.getData(this.homeCms.pageNumber, this.homeCms.pageSize);
+      });
+    }
   }
 }

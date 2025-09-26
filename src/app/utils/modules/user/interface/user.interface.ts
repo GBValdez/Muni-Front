@@ -1,5 +1,5 @@
 export interface UserDto {
-  UserName: string;
+  userName: string;
   Email: string;
   isActive?: boolean;
   roles?: string[];

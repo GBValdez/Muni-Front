@@ -1,9 +1,13 @@
 import {
   Component,
+  computed,
   Input,
   input,
   InputSignal,
+  signal,
+  Signal,
   TemplateRef,
+  WritableSignal,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
@@ -51,7 +55,32 @@ export class HomeCmsComponent {
   dataSize: number = 0;
   homeSvc: InputSignal<homeSvc> = input.required();
   @Input() templateRef!: TemplateRef<any>; // Recibe la plantilla desde el padre
+  // showMenu: Signal<boolean> = computed(() => {
+  //   return (
+  //     (this.homeSvc().submenu !== undefined &&
+  //       this.homeSvc().submenu!.filter(
+  //         (x) => x.show === undefined || x.show === true
+  //       )!.length > 0) ||
+  //     this.homeSvc().showEdit === undefined ||
+  //     this.homeSvc().showEdit === true ||
+  //     this.homeSvc().showDelete === undefined ||
+  //     this.homeSvc().showDelete === true
+  //   );
+  // });
 
+  showMenu(item: any): boolean {
+    // console.log(item);
+    return (
+      (this.homeSvc().submenu !== undefined &&
+        this.homeSvc().submenu!.filter(
+          (x) => x.show === undefined || x.show(item)
+        ).length > 0) ||
+      this.homeSvc().showEdit === undefined ||
+      this.homeSvc().showEdit === true ||
+      this.homeSvc().showDelete === undefined ||
+      this.homeSvc().showDelete === true
+    );
+  }
   ngOnInit(): void {
     this.getData(this.pageNumber, this.pageSize);
   }

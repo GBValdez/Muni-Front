@@ -38,9 +38,17 @@ export class GeneralMenuComponent implements OnInit {
       },
       {
         text: 'Reportes',
-        icon: 'shopping_cart',
+        icon: 'assignment',
         click: '/session/reports-home',
         show: true,
+      },
+      {
+        text: 'Validar Reportes',
+        icon: 'check_circle',
+        click: '/session/reports-valid',
+        show:
+          res?.roles.includes('ADMINISTRATOR') ||
+          res?.roles.includes('ADMINMUNI'),
       },
       {
         text: 'Administrador',

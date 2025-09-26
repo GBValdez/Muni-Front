@@ -1,0 +1,55 @@
+<mat-dialog-content>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <h2 class="title">Rechazar reporte</h2>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <section>
+        <form [formGroup]="form">
+          <mat-form-field class="w-full mb-3">
+            <mat-label>Motivo de rechazo</mat-label>
+            <textarea
+              matInput
+              formControlName="reasonForRejection"
+              [maxlength]="300"
+              cdkTextareaAutosize
+              cdkAutosizeMinRows="3"
+              cdkAutosizeMaxRows="5"
+            ></textarea>
+            <mat-error>El campo es requerido</mat-error>
+          </mat-form-field>
+        </form>
+        <div class="flex justify-end w-full flex-wrap">
+          <button
+            mat-raised-button
+            class="ml-[5px] mt-[5px]"
+            type="button"
+            mat-dialog-close
+            color="warn"
+          >
+            Cancelar
+          </button>
+          <button
+            mat-raised-button
+            class="ml-[5px] mt-[5px]"
+            type="button"
+            (click)="cleanForm()"
+          >
+            Limpiar
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            class="ml-[5px] mt-[5px]"
+            type="submit"
+            (click)="onSubmit()"
+          >
+            Guardar
+          </button>
+        </div>
+      </section>
+    </mat-card-content>
+  </mat-card>
+</mat-dialog-content>

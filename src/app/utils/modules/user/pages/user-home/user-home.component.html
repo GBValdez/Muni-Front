@@ -67,7 +67,7 @@
     <mat-card-header>
       <mat-card-title
         ><h3 class="titleItem">
-          {{ user.UserName }}
+          {{ user.userName }}
         </h3></mat-card-title
       >
     </mat-card-header>
@@ -85,7 +85,7 @@
   <mat-menu #menu="matMenu" xPosition="after">
     <button
       mat-menu-item
-      [routerLink]="'/session/user-home/edit/' + user.UserName"
+      [routerLink]="'/session/user-home/edit/' + user.userName"
     >
       <mat-icon>edit</mat-icon>
       <span>Editar</span>

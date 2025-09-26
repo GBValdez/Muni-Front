@@ -1,13 +1,15 @@
 <section class="flex justify-between flex-wrap">
   <h2 class="title">{{ homeSvc().title }}</h2>
+  @if(homeSvc().showCreate== undefined || homeSvc().showCreate===true){
   <button class="sm:mb-0 mb-[10px]" mat-raised-button (click)="openForm()">
     Crear {{ homeSvc().title }}
   </button>
+  }
 </section>
 
 @if(data.length>0){
 <section class="flex flex-wrap">
-  @for (item of data; track $index) {
+  @for (item of data; track $index) { @if(showMenu(item)){
   <mat-card
     class="w-[250px] m-[5px] cursor-pointer pb-4"
     [matMenuTriggerFor]="menu"
@@ -34,14 +36,26 @@
       <span>Borrar</span>
     </button>
     } @if(homeSvc().submenu){ @for (itemBtn of homeSvc().submenu; track $index)
-    {
+    { @if(itemBtn.show===undefined || itemBtn.show(item)){
     <button mat-menu-item (click)="clickBtn(itemBtn.click, item)">
       <mat-icon>{{ itemBtn.icon }}</mat-icon>
       <span>{{ itemBtn.text }}</span>
     </button>
-    } }
+    } } }
   </mat-menu>
-  }
+  } @else{
+  <mat-card class="w-[250px] m-[5px] cursor-pointer pb-4">
+    <mat-card-header>
+      <mat-card-title></mat-card-title>
+      <mat-card-subtitle>
+        <ng-container
+          *ngTemplateOutlet="templateRef; context: { $implicit: item }"
+        ></ng-container>
+        <!-- Html del padre  -->
+      </mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+  } }
 </section>
 <footer>
   <mat-paginator

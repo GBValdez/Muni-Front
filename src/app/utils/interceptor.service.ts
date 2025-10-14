@@ -25,13 +25,13 @@ export class InterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     // Verificación de la existencia de un token de autenticación
     let headers;
-    if (this.authSvc.hasAuth()) {
-      headers = req.headers.set(
-        'Authorization',
-        `Bearer ${this.authSvc.getAuth()?.token}`
-      );
-
-      // Inclusión del token de autenticación en la cabecera de la petición
+    if (!req.headers.has('Authorization')) {
+      if (this.authSvc.hasAuth()) {
+        headers = req.headers.set(
+          'Authorization',
+          `Bearer ${this.authSvc.getAuth()?.token}`
+        );
+      }
     }
 
     const cloneRequest = req.clone({

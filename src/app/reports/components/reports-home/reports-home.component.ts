@@ -8,19 +8,51 @@ import { reportDto } from '@reports/interfaces/reports.interface';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@utils/modules/auth/services/auth.service';
+import { FinancialService } from 'src/app/financial/financial.service';
+import { LocalStorageService } from '@utils/local-storage.service';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-reports-home',
   standalone: true,
-  imports: [HomeCmsComponent, MatButtonModule, MatIconModule],
+  imports: [HomeCmsComponent, MatButtonModule, MatIconModule, MatCardModule],
   templateUrl: './reports-home.component.html',
   styleUrl: './reports-home.component.scss',
 })
 export class ReportsHomeComponent implements OnInit {
   @ViewChild(HomeCmsComponent) homeCms!: HomeCmsComponent;
-  constructor(private svc: ReportsService, private authSvc: AuthService) {}
+  constructor(
+    private svc: ReportsService,
+    private authSvc: AuthService,
+    private financialSvc: FinancialService,
+    private localStorage: LocalStorageService
+  ) {}
   homeSvc!: homeSvc;
+  available: number = 0;
+  spent: number = 0;
+
+  getFinancialData() {
+    this.financialSvc.getBudget().subscribe((data) => {
+      if (data.success) {
+        this.available = data.data[0].availableAmount;
+        this.spent = data.data[0].committedAmount;
+      }
+    });
+  }
   ngOnInit(): void {
+    if (!this.localStorage.hasItem('tokenFinancial')) {
+      this.financialSvc.auth().subscribe((t) => {
+        if (t.success) {
+          this.localStorage.setItem('tokenFinancial', t.data.token, 0.2);
+          this.getFinancialData();
+        } else {
+          this.localStorage.removeItem('tokenFinancial');
+        }
+      });
+    } else {
+      this.getFinancialData();
+    }
+
     this.homeSvc = {
       title: 'Reportes',
       get: this.svc.get.bind(this.svc),

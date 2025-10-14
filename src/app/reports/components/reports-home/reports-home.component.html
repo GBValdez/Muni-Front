@@ -1,3 +1,18 @@
+<mat-card class="mb-[15px]">
+  <mat-card-content>
+    <section class="flex justify-between">
+      <div class="w-[300px] m-[10px]">
+        <h2 class="title">Presupuesto gastado:</h2>
+        <h2>Q.{{ spent.toFixed(2) }}</h2>
+      </div>
+      <div class="w-[300px] m-[10px]">
+        <h2 class="title">Presupuesto Disponible:</h2>
+        <h2>Q.{{ available.toFixed(2) }}</h2>
+      </div>
+    </section>
+  </mat-card-content>
+</mat-card>
+
 <app-home-cms [homeSvc]="homeSvc" [templateRef]="cellTemplate"></app-home-cms>
 <ng-template #cellTemplate let-element>
   <p class="subtitleItem">Titulo:</p>

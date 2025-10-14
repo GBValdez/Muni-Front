@@ -21,6 +21,8 @@ import { jwtDecode } from 'jwt-decode';
 import { authUserInterface } from '@auth/interface/auth.inteface';
 import { UserCreateComponent } from '@utils/modules/user/pages/user-create/user-create.component';
 import { BtnUploadFileModule } from '@utils/btn-upload-file/btn-upload-file.module';
+import { FinancialService } from 'src/app/financial/financial.service';
+import { LocalStorageService } from '@utils/local-storage.service';
 
 @Component({
   selector: 'app-home',
@@ -46,7 +48,9 @@ export class HomeComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private financialSvc: FinancialService,
+    private localStorage: LocalStorageService
   ) {}
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -74,9 +78,16 @@ export class HomeComponent implements OnInit {
             ],
           clientId: decoded.clienteId,
         };
-        console.log(newUser);
         this.authService.setAuth(newUser);
-        this.router.navigate(['/session/dashboard']);
+        this.financialSvc.auth().subscribe((t) => {
+          this.router.navigate(['/session/dashboard']);
+          if (t.success) {
+            console.log('galvan');
+            this.localStorage.setItem('tokenFinancial', t.data.token, 0.2);
+          } else {
+            this.localStorage.removeItem('tokenFinancial');
+          }
+        });
       });
       this.form.patchValue({ email: '', password: '' });
     } else {

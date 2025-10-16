@@ -13,7 +13,10 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { reportDto } from '@reports/interfaces/reports.interface';
+import {
+  declineReportDto,
+  reportDto,
+} from '@reports/interfaces/reports.interface';
 import { ReportsService } from '@reports/services/reports.service';
 import {
   catalogueInterface,
@@ -76,7 +79,9 @@ export class ReportsDeclineFormComponent implements OnInit {
         cancelButtonText: 'No',
       });
       if (res.isConfirmed) {
-        this.svc.decline(this.data.id!, this.form.value).subscribe((res) => {
+        const DECLINE_DATA: declineReportDto = this.form.value;
+        DECLINE_DATA.accepted = false;
+        this.svc.request(this.data.id!, DECLINE_DATA).subscribe((res) => {
           Swal.fire('El reporte fue rechazado con exito');
           this.matDialog.close({ change: true });
         });

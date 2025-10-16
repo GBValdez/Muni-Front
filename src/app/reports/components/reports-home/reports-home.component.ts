@@ -4,7 +4,10 @@ import { homeSvc } from '@utils/commons.interface';
 import { HomeCmsComponent } from '@utils/components/home-cms/home-cms.component';
 import { ReportsFormComponent } from '../reports-form/reports-form.component';
 import Swal from 'sweetalert2';
-import { reportDto } from '@reports/interfaces/reports.interface';
+import {
+  declineReportDto,
+  reportDto,
+} from '@reports/interfaces/reports.interface';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@utils/modules/auth/services/auth.service';
@@ -73,7 +76,7 @@ export class ReportsHomeComponent implements OnInit {
               cancelButtonText: 'No',
             });
             if (res.isConfirmed) {
-              this.svc.deleteArchive(item.id!).subscribe(async (res) => {
+              this.svc.delete(item.id!).subscribe(async (res) => {
                 await Swal.fire('Se archivo el archivo');
                 this.homeCms.getData(
                   this.homeCms.pageNumber,

@@ -21,4 +21,5 @@ export interface reportDto extends dtoCommons<number>, reportsDtoBase {
 
 export interface declineReportDto {
   reasonForRejection: string;
+  accepted: boolean;
 }

@@ -8,6 +8,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { pagDto, pagOptions } from '@utils/commons.interface';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -22,18 +23,12 @@ export class ReportsService extends CommonsSvcService<
   }
 
   vote(id: number): Observable<any> {
-    return this.http.post(`${this.urlBase}/vote/${id}`, null);
+    const BODY = { Id: id };
+    return this.http.post(`${environment.api}/votes`, BODY);
   }
 
-  approve(id: number): Observable<any> {
-    return this.http.post(`${this.urlBase}/approve/${id}`, null);
-  }
-
-  deleteArchive(id: number): Observable<any> {
-    return this.http.post(`${this.urlBase}/delete/${id}`, null);
-  }
-  decline(id: number, body: declineReportDto): Observable<any> {
-    return this.http.post(`${this.urlBase}/decline/${id}`, body);
+  request(id: number, reason: declineReportDto): Observable<any> {
+    return this.http.post(`${this.urlBase}/request/${id}`, reason);
   }
 
   getReport<queryParam>(
@@ -41,7 +36,7 @@ export class ReportsService extends CommonsSvcService<
   ): Observable<pagDto<reportDto>> {
     console.log('opts', this.urlBase);
     const PARAMS = this.fixedQueryParams<queryParam>(opts);
-    return this.http.get<pagDto<reportDto>>(`${this.urlBase}/getReportsValid`, {
+    return this.http.get<pagDto<reportDto>>(`${this.urlBase}/unvalidation`, {
       params: PARAMS,
     });
   }

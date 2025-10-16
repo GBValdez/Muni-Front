@@ -4,7 +4,10 @@ import { homeSvc } from '@utils/commons.interface';
 import { HomeCmsComponent } from '@utils/components/home-cms/home-cms.component';
 import { ReportsFormComponent } from '../reports-form/reports-form.component';
 import Swal from 'sweetalert2';
-import { reportDto } from '@reports/interfaces/reports.interface';
+import {
+  declineReportDto,
+  reportDto,
+} from '@reports/interfaces/reports.interface';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ReportsDeclineFormComponent } from '../reports-decline-form/reports-decline-form.component';
@@ -44,7 +47,11 @@ export class ReportsValidComponent implements OnInit {
               cancelButtonText: 'No',
             });
             if (res.isConfirmed) {
-              this.svc.approve(item.id).subscribe(async (res) => {
+              const REASON: declineReportDto = {
+                accepted: true,
+                reasonForRejection: '',
+              };
+              this.svc.request(item.id, REASON).subscribe(async (res) => {
                 await Swal.fire('Se aprobó con éxito');
                 this.homeCms.getData(
                   this.homeCms.pageNumber,

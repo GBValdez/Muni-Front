@@ -1,27 +1,54 @@
-# Fletes
+# Muni-Front — Angular 18 + Material
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.1.2.
+Frontend para **Participación Ciudadana** (reportes, votos, usuarios, finanzas).
 
-## Development server
+## Tecnologías
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 18
+- Angular Material
+- RxJS
+- Ruteo protegido con **AuthGuard**
+- Servicios HTTP hacia la API `http://localhost:5003`
 
-## Code scaffolding
+## Scripts
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+npm start     # ng serve en http://localhost:4200
+npm run build # ng build (prod en ./dist)
+npm test      # unit tests (si hay)
+```
 
-## Build
+## Configuración de entornos
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Edita `src/environments/environment*.ts`:
 
-## Running unit tests
+```ts
+export const environment = {
+  api: 'http://localhost:5003', // URL base del backend
+  key: '123456',
+};
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Estructura (extracto)
 
-## Running end-to-end tests
+```txt
+src/
+ ├─ app/
+ │   ├─ reports/       # CRUD de reportes
+ │   ├─ financial/     # integración presupuestos
+ │   └─ utils/         # auth, guards, side-menu, servicios comunes
+ ├─ app.routes.ts      # rutas y protección por roles
+ └─ environments/      # variables de entorno
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Inicio de sesión
 
-## Further help
+`LoginService` → `POST http://localhost:5003/user/login`  
+El token se guarda cifrado en **LocalStorage** (`AuthService`).
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Build & Deploy
+
+- **CI**: ver `.github/workflows/node-ci.yml` para compilar y publicar artefactos.
+- **Hosting** sugerido: Vercel/Netlify/Render/Pages.
+- Configura variable `environment.api` a la URL del backend público.

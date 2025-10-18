@@ -1,0 +1,13 @@
+name: Feature request
+description: Solicita una nueva funcionalidad
+title: "[FEAT] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: desc
+    attributes:
+      label: Descripción
+      description: ¿Qué se propone y por qué?
+      placeholder: ...
+    validations:
+      required: true

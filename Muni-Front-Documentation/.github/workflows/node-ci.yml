@@ -1,0 +1,33 @@
+name: Node CI (Angular)
+
+on:
+  push:
+    paths:
+      - 'Muni-Front/**'
+      - '.github/workflows/node-ci.yml'
+  pull_request:
+    paths:
+      - 'Muni-Front/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Muni-Front
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Muni-Front/package-lock.json'
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build --if-present
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: muni-front-dist
+          path: Muni-Front/dist

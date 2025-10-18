@@ -1,0 +1,26 @@
+name: Bug report
+description: Reporta un error
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: desc
+    attributes:
+      label: Descripción
+      description: ¿Qué está pasando?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Lista de pasos
+  - type: input
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+  - type: input
+    id: env
+    attributes:
+      label: Entorno
+      description: SO, versión .NET/Node, etc.

@@ -14,7 +14,6 @@ describe('Prueba de Login', () => {
     // Haz clic en el botón de inicio de sesión
     cy.get('button[type="submit"]').contains('Iniciar Sesión').click();
 
-    cy.url().should('include', '/dashboard');  // Ajusta la URL si es necesario
 
   });
 

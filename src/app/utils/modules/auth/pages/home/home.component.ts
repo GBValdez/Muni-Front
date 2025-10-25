@@ -79,15 +79,15 @@ export class HomeComponent implements OnInit {
           clientId: decoded.clienteId,
         };
         this.authService.setAuth(newUser);
-        this.financialSvc.auth().subscribe((t) => {
-          this.router.navigate(['/session/dashboard']);
-          if (t.success) {
-            console.log('galvan');
-            this.localStorage.setItem('tokenFinancial', t.data.token, 0.2);
-          } else {
-            this.localStorage.removeItem('tokenFinancial');
-          }
-        });
+        this.router.navigate(['/session/dashboard']);
+
+        // this.financialSvc.auth().subscribe((t) => {
+        //   if (t.success) {
+        //     this.localStorage.setItem('tokenFinancial', t.data.token, 0.2);
+        //   } else {
+        //     this.localStorage.removeItem('tokenFinancial');
+        //   }
+        // });
       });
       this.form.patchValue({ email: '', password: '' });
     } else {
